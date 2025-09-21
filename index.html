@@ -1,0 +1,2762 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Mystique - Voyance Professionnelle & Spirituelle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS modernes */
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fdcb6e;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --success: #00b894;
+            --warning: #e17055;
+            --info: #0984e3;
+            --purple-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --gold-gradient: linear-gradient(135deg, #fdcb6e, #e17055);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --border-radius: 16px;
+            --font-primary: 'Montserrat', sans-serif;
+            --font-secondary: 'Playfair Display', serif;
+        }
+
+        /* Reset et configuration de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-secondary);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Animation globale */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 10px rgba(108, 92, 231, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(108, 92, 231, 0.6);
+            }
+            100% {
+                box-shadow: 0 0 10px rgba(108, 92, 231, 0.3);
+            }
+        }
+
+        /* Loader */
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--purple-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s ease-in-out infinite;
+            position: relative;
+        }
+
+        .loader::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-family: var(--font-secondary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 3rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://placehold.co/1920x1080/6c5ce7/ffffff?text=Voyance+Professionnelle') no-repeat center center/cover;
+            filter: brightness(0.8);
+            z-index: -2;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.9), rgba(162, 155, 254, 0.8));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            color: white;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-text {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--purple-gradient);
+            color: white;
+            box-shadow: 0 5px 20px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.6);
+            animation: glow 2s infinite;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .btn i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Sections générales */
+        .section {
+            padding: 8rem 3rem;
+        }
+
+        .section-title-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--dark);
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        /* Services Section - CORRIGÉ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-image {
+            transform: scale(1.05);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s infinite;
+        }
+
+        .service-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-description {
+            color: var(--dark);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .service-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .service-price::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-gradient);
+            border-radius: 3px;
+        }
+
+        /* Tarifs Section - CORRIGÉ */
+        .pricing {
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236c5ce7' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .pricing-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            justify-items: center;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--primary);
+            z-index: 2;
+            animation: pulse 3s infinite;
+            max-width: 420px;
+        }
+
+        .pricing-card.featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: var(--gold-gradient);
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .pricing-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-duration {
+            color: var(--dark);
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        .pricing-price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--dark);
+            opacity: 0.7;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 3rem;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--dark);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li i {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        /* À propos Section */
+        .about {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 500px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .about-image-container:hover .about-image {
+            transform: scale(1.05);
+        }
+
+        .about-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(108, 92, 231, 0.9), transparent);
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .about-image-container:hover .about-image-overlay {
+            transform: translateY(0);
+        }
+
+        .about-image-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .about-image-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .about-content {
+            padding: 2rem 0;
+        }
+
+        .about-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+
+        .timeline {
+            margin-top: 4rem;
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--dark);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Galerie Section - CORRIGÉ */
+        .gallery {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eaff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(108, 92, 231, 0.1), transparent 50%);
+            z-index: 0;
+        }
+
+        .gallery-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(108, 92, 231, 0.9), transparent);
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        /* WhatsApp Floating Buttons */
+        .whatsapp-container {
+            position: fixed;
+            right: 40px;
+            bottom: 40px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-btn i {
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .whatsapp-btn::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .whatsapp-btn:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 90px;
+            background: white;
+            color: #25D366;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            white-space: nowrap;
+            transform: translateX(10px);
+        }
+
+        .whatsapp-btn:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .whatsapp-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%) rotate(45deg);
+            width: 20px;
+            height: 20px;
+            background: white;
+            box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 6rem 3rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("image/svg+xml,%3Csvg width='52' height='26' viewBox='0 0 52 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .footer-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover i {
+            transform: translateX(5px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .footer-newsletter {
+            margin-top: 2rem;
+        }
+
+        .footer-newsletter p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-input:focus {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-3px);
+            background: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .copyright-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .copyright-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .copyright-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .about-container {
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                padding: 0 2rem;
+            }
+            
+            .hero {
+                padding: 0 2rem;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .section {
+                padding: 6rem 2rem;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-image-container {
+                height: 400px;
+            }
+            
+            .whatsapp-container {
+                right: 20px;
+                bottom: 20px;
+            }
+            
+            .whatsapp-btn {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                gap: 1rem;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-price {
+                font-size: 3rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .timeline {
+                padding-left: 2rem;
+            }
+            
+            .timeline::before {
+                left: 4px;
+            }
+            
+            .timeline-item::before {
+                left: -12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero {
+                padding: 0 1.5rem;
+                height: auto;
+                min-height: 80vh;
+                padding-top: 5rem;
+                padding-bottom: 5rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section {
+                padding: 5rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .pricing-price {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .whatsapp-container {
+                right: 15px;
+                bottom: 15px;
+            }
+            
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .whatsapp-tooltip {
+                display: none;
+            }
+        }
+
+        /* Animations avancées */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scale-in.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Effets de survol avancés */
+        .card-hover {
+            transition: var(--transition);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Effets de texte */
+        .text-gradient {
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .text-gradient-gold {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        /* Effets de boutons */
+        .btn-glow {
+            box-shadow: 0 5px 20px rgba(108, 92, 231, 0.4);
+            transition: var(--transition);
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.6);
+        }
+
+        /* Effets de bordure */
+        .border-animation {
+            position: relative;
+        }
+
+        .border-animation::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .border-animation:hover::after {
+            width: 100%;
+        }
+
+        /* Effets de flou */
+        .blur-in {
+            filter: blur(10px);
+            transition: filter 0.8s ease;
+        }
+
+        .blur-in.active {
+            filter: blur(0);
+        }
+
+        /* Effets de rotation */
+        .rotate-in {
+            transform: rotateY(90deg);
+            opacity: 0;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+        }
+
+        .rotate-in.active {
+            transform: rotateY(0deg);
+            opacity: 1;
+        }
+
+        /* Particules d'animation */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(108, 92, 231, 0.6);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Effets de défilement */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator-text {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .scroll-indicator-arrow {
+            width: 30px;
+            height: 30px;
+            border: 2px solid white;
+            border-top: none;
+            border-right: none;
+            transform: rotate(-45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* Micro-interactions */
+        .micro-interaction {
+            transition: var(--transition);
+        }
+
+        .micro-interaction:active {
+            transform: scale(0.98);
+        }
+
+        /* Effets de chargement */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* Effets de parallax */
+        .parallax {
+            perspective: 1000px;
+        }
+
+        .parallax-layer {
+            transform-style: preserve-3d;
+        }
+
+        /* Badge animé */
+        .badge-animated {
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Effets de transition pour les images */
+        .image-hover {
+            transition: var(--transition);
+        }
+
+        .image-hover:hover {
+            transform: scale(1.05) rotate(2deg);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        /* Effets de défilement fluide */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Curseur personnalisé */
+        @media (hover: hover) and (pointer: fine) {
+            * {
+                cursor: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%236c5ce7" opacity="0.7"/></svg>'), auto;
+            }
+            
+            a, button, .btn, .whatsapp-btn {
+                cursor: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23fdcb6e" opacity="0.9"/></svg>'), pointer;
+            }
+        }
+
+        /* Effets de flou de fond */
+        .backdrop-blur {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Effets de lumière */
+        .light-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(253, 203, 110, 0.1), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .light-effect:hover::before {
+            opacity: 1;
+        }
+
+        /* Effets de texture */
+        .texture-overlay {
+            position: relative;
+        }
+
+        .texture-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h2v2H1z' fill='%236c5ce7' fill-opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* Effets de dégradé */
+        .gradient-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        var(--purple-gradient) border-box;
+            border-radius: var(--border-radius);
+        }
+
+        /* Effets de miroir */
+        .mirror-effect {
+            transition: transform 0.5s ease;
+        }
+
+        .mirror-effect:hover {
+            transform: scaleX(-1);
+        }
+
+        /* Effets de flottaison */
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Effets de pulsation de couleur */
+        .color-pulse {
+            animation: colorPulse 2s infinite;
+        }
+
+        @keyframes colorPulse {
+            0% {
+                color: var(--primary);
+            }
+            50% {
+                color: var(--accent);
+            }
+            100% {
+                color: var(--primary);
+            }
+        }
+
+        /* Effets de scintillement */
+        .sparkle-effect {
+            position: relative;
+        }
+
+        .sparkle-effect::after {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            animation: sparkle 1s ease-in-out infinite;
+            font-size: 1.2rem;
+            z-index: 2;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Effets de liquide */
+        .liquid-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(108, 92, 231, 0.1), rgba(253, 203, 110, 0.1));
+            animation: liquid 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes liquid {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(10px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* Effets de néon */
+        .neon-effect {
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #6c5ce7, 0 0 20px #6c5ce7, 0 0 35px #6c5ce7;
+            animation: neon 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes neon {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #6c5ce7, 0 0 20px #6c5ce7, 0 0 35px #6c5ce7;
+            }
+            to {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fdcb6e, 0 0 20px #fdcb6e, 0 0 35px #fdcb6e;
+            }
+        }
+
+        /* Effets de météores */
+        .meteor {
+            position: absolute;
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(to bottom, #fdcb6e, transparent);
+            transform: rotate(45deg);
+            animation: meteor 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes meteor {
+            0% {
+                transform: translate(-100px, -100px) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(100vw, 100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Effets de bulles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(253, 203, 110, 0.3);
+            animation: bubble 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bubble {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-container" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Particules d'animation -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-crystal-ball logo-icon"></i>
+                <span class="logo-text">Aura Mystique</span>
+            </a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#accueil" class="border-animation">Accueil</a></li>
+                    <li><a href="#services" class="border-animation">Services</a></li>
+                    <li><a href="#tarifs" class="border-animation">Tarifs</a></li>
+                    <li><a href="#apropos" class="border-animation">À Propos</a></li>
+                    <li><a href="#galerie" class="border-animation">Galerie</a></li>
+                    <li><a href="#contact" class="border-animation">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="hero-subtitle">Consultations Spirituelles</div>
+            <h1 class="hero-title">Découvrez Votre <span class="text-gradient">Destinée</span> avec nos Voyants Expérimentés</h1>
+            <p class="hero-text">Des lectures authentiques et profondes pour vous guider dans votre chemin de vie. Tarot, astrologie, médiumnité et bien plus encore pour éclairer votre avenir.</p>
+            <div class="cta-container">
+                <a href="https://wa.me/33757755223?text=Bonjour, je souhaite prendre rendez-vous pour une consultation de voyance." class="btn btn-primary micro-interaction">
+                    <i class="fab fa-whatsapp"></i> Prendre Rendez-vous
+                </a>
+                <a href="https://wa.me/33757755223?text=Bonjour, je souhaite en savoir plus sur vos services de voyance." class="btn btn-secondary micro-interaction">
+                    <i class="fas fa-info-circle"></i> En Savoir Plus
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-indicator-text">FAITES DÉFILER</div>
+            <div class="scroll-indicator-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="section-title-container">
+            <div class="section-subtitle">Nos Services</div>
+            <h2 class="section-title">Consultations <span class="text-gradient">Personnalisées</span></h2>
+            <p class="section-description">Découvrez notre large gamme de services de voyance, chacun conçu pour répondre à vos besoins spécifiques et vous apporter des réponses claires et précises.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-badge badge-animated">Populaire</div>
+                <img src="https://placehold.co/600x400/6c5ce7/ffffff?text=Consultation+de+Tarot" alt="Consultation de Tarot" class="service-image image-hover">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3 class="service-title">Consultation de Tarot</h3>
+                    <p class="service-description">Une lecture approfondie avec les cartes du tarot pour vous guider dans vos décisions importantes. Découvrez les messages de l'univers à travers les arcanes majeurs et mineurs.</p>
+                    <div class="service-price">49€</div>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+une+consultation+de+Tarot" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Réserver
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-badge badge-animated">Nouveau</div>
+                <img src="https://placehold.co/600x400/fdcb6e/ffffff?text=Consultation+d'Astrologie" alt="Consultation d'Astrologie" class="service-image image-hover">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="service-title">Consultation d'Astrologie</h3>
+                    <p class="service-description">Un thème astral personnalisé pour comprendre votre personnalité, vos forces et vos défis. Prédictions basées sur les mouvements planétaires et leur influence sur votre vie.</p>
+                    <div class="service-price">69€</div>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+une+consultation+d'Astrologie" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Réserver
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <img src="https://placehold.co/600x400/2d3436/ffffff?text=Consultation+de+Médiumnité" alt="Consultation de Médiumnité" class="service-image image-hover">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-spirit"></i>
+                    </div>
+                    <h3 class="service-title">Consultation de Médiumnité</h3>
+                    <p class="service-description">Établissez un lien avec vos proches disparus ou recevez des messages de l'au-delà. Une expérience spirituelle unique pour apporter paix et réconfort.</p>
+                    <div class="service-price">89€</div>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+une+consultation+de+Médiumnité" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Réserver
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <img src="https://placehold.co/600x400/e17055/ffffff?text=Consultation+de+Numérologie" alt="Consultation de Numérologie" class="service-image image-hover">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3 class="service-title">Consultation de Numérologie</h3>
+                    <p class="service-description">Découvrez le pouvoir des nombres dans votre vie. Analyse de votre chemin de vie, expression, karma et autres aspects numériques qui influencent votre destinée.</p>
+                    <div class="service-price">59€</div>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+une+consultation+de+Numérologie" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Réserver
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <img src="https://placehold.co/600x400/a29bfe/ffffff?text=Consultation+de+Runes" alt="Consultation de Runes" class="service-image image-hover">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-radiation"></i>
+                    </div>
+                    <h3 class="service-title">Consultation de Runes</h3>
+                    <p class="service-description">Les anciennes runes nordiques vous révèlent des vérités cachées et des conseils ancestraux. Une méthode divinatoire puissante pour guider vos choix et décisions.</p>
+                    <div class="service-price">45€</div>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+une+consultation+de+Runes" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Réserver
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <img src="https://placehold.co/600x400/0984e3/ffffff?text=Consultation+avec+Pendule" alt="Consultation avec Pendule" class="service-image image-hover">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3 class="service-title">Consultation avec Pendule</h3>
+                    <p class="service-description">Obtenez des réponses précises à vos questions grâce à la radiesthésie. Le pendule révèle des vérités cachées et vous guide vers la meilleure décision.</p>
+                    <div class="service-price">39€</div>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+une+consultation+avec+Pendule" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Réserver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs Section - VERSION CORRIGÉE -->
+    <section class="section pricing" id="tarifs">
+        <div class="pricing-container">
+            <div class="section-title-container">
+                <div class="section-subtitle">Nos Forfaits</div>
+                <h2 class="section-title">Tarifs <span class="text-gradient-gold">Spéciaux</span></h2>
+                <p class="section-description">Choisissez le forfait qui correspond le mieux à vos besoins et bénéficiez de tarifs avantageux pour des consultations plus approfondies.</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Forfait 1 -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Consultation Express</h3>
+                        <div class="pricing-duration">15 minutes</div>
+                    </div>
+                    <div class="pricing-price">29<span>€</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Réponse à 1 question précise</li>
+                        <li><i class="fas fa-check-circle"></i> Choix de l'outil divinatoire</li>
+                        <li><i class="fas fa-check-circle"></i> Conseils immédiats</li>
+                        <li><i class="fas fa-check-circle"></i> Support par WhatsApp</li>
+                        <li><i class="fas fa-check-circle"></i> Compte-rendu rapide</li>
+                    </ul>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+le+forfait+Consultation+Express" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Choisir ce forfait
+                    </a>
+                </div>
+
+                <!-- Forfait 2 - Mis en avant -->
+                <div class="pricing-card fade-in featured">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Consultation Standard</h3>
+                        <div class="pricing-duration">30 minutes</div>
+                    </div>
+                    <div class="pricing-price">59<span>€</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Analyse complète d'une situation</li>
+                        <li><i class="fas fa-check-circle"></i> 2 outils divinatoires combinés</li>
+                        <li><i class="fas fa-check-circle"></i> Conseils détaillés</li>
+                        <li><i class="fas fa-check-circle"></i> Support par WhatsApp 48h</li>
+                        <li><i class="fas fa-check-circle"></i> Compte-rendu écrit détaillé</li>
+                        <li><i class="fas fa-check-circle"></i> Offre spéciale : -15%</li>
+                    </ul>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+le+forfait+Consultation+Standard" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Choisir ce forfait
+                    </a>
+                </div>
+
+                <!-- Forfait 3 -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Consultation Premium</h3>
+                        <div class="pricing-duration">60 minutes</div>
+                    </div>
+                    <div class="pricing-price">99<span>€</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Analyse approfondie de votre vie</li>
+                        <li><i class="fas fa-check-circle"></i> 3 outils divinatoires combinés</li>
+                        <li><i class="fas fa-check-circle"></i> Stratégie sur mesure</li>
+                        <li><i class="fas fa-check-circle"></i> Support par WhatsApp 7 jours</li>
+                        <li><i class="fas fa-check-circle"></i> Compte-rendu détaillé</li>
+                        <li><i class="fas fa-check-circle"></i> Suivi gratuit à 15 jours</li>
+                    </ul>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+le+forfait+Consultation+Premium" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Choisir ce forfait
+                    </a>
+                </div>
+
+                <!-- Forfait 4 -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Pack Découverte</h3>
+                        <div class="pricing-duration">3 consultations</div>
+                    </div>
+                    <div class="pricing-price">169<span>€</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> 3 consultations de 30 min</li>
+                        <li><i class="fas fa-check-circle"></i> Outils différents à chaque séance</li>
+                        <li><i class="fas fa-check-circle"></i> Approche complète de votre vie</li>
+                        <li><i class="fas fa-check-circle"></i> Support WhatsApp illimité</li>
+                        <li><i class="fas fa-check-circle"></i> Compte-rendus détaillés</li>
+                        <li><i class="fas fa-check-circle"></i> Économisez 20€</li>
+                    </ul>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+le+Pack+Découverte" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Choisir ce forfait
+                    </a>
+                </div>
+
+                <!-- Forfait 5 -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Consultation Amour</h3>
+                        <div class="pricing-duration">45 minutes</div>
+                    </div>
+                    <div class="pricing-price">50<span>€</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Analyse de votre situation amoureuse</li>
+                        <li><i class="fas fa-check-circle"></i> Potentiels futurs partenaires</li>
+                        <li><i class="fas fa-check-circle"></i> Conseils pour attirer l'amour</li>
+                        <li><i class="fas fa-check-circle"></i> Blocages à surmonter</li>
+                        <li><i class="fas fa-check-circle"></i> Prédictions amoureuses</li>
+                        <li><i class="fas fa-check-circle"></i> Rituel d'attraction inclus</li>
+                    </ul>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+la+Consultation+Amour" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Choisir ce forfait
+                    </a>
+                </div>
+
+                <!-- Forfait 6 -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Consultation Carrière</h3>
+                        <div class="pricing-duration">45 minutes</div>
+                    </div>
+                    <div class="pricing-price">79<span>€</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Analyse de votre parcours professionnel</li>
+                        <li><i class="fas fa-check-circle"></i> Potentiels changements de carrière</li>
+                        <li><i class="fas fa-check-circle"></i> Conseils pour la réussite</li>
+                        <li><i class="fas fa-check-circle"></i> Blocages professionnels</li>
+                        <li><i class="fas fa-check-circle"></i> Prédictions financières</li>
+                        <li><i class="fas fa-check-circle"></i> Plan d'action personnalisé</li>
+                    </ul>
+                    <a href="https://wa.me/33757755223?text=Je+souhaite+réserver+la+Consultation+Carrière" class="btn btn-primary micro-interaction btn-glow">
+                        <i class="fab fa-whatsapp"></i> Choisir ce forfait
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À Propos Section -->
+    <section class="section about" id="apropos">
+        <div class="about-container">
+            <div class="about-image-container light-effect">
+                <img src="télécharger.webp" alt="Univers Mystique" class="about-image image-hover">
+                <div class="about-image-overlay">
+                    <h3 class="about-image-title">25 Ans d'Expertise</h3>
+                    <p class="about-image-text">Notre équipe de voyants certifiés vous apporte des réponses précises et bienveillantes depuis plus de deux décennies.</p>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2 class="about-title">Notre <span class="text-gradient">Histoire</span> et Notre Mission</h2>
+                <p class="about-text">Aura Mystique est née d'une passion profonde pour les arts divinatoires et le désir sincère d'aider les autres à trouver leur chemin dans la vie. Fondée en 1998 par Maître Élise Dubois, notre entreprise a commencé comme une petite boutique dans le cœur de Paris, offrant des consultations de tarot et d'astrologie à une clientèle locale.</p>
+                <p class="about-text">Au fil des années, notre réputation s'est étendue bien au-delà des frontières de la capitale, attirant des clients de toute la France et même de l'étranger. Ce qui nous distingue, c'est notre approche authentique et respectueuse de la voyance, basée sur des années d'étude et de pratique des différentes méthodes divinatoires.</p>
+                <p class="about-text">Aujourd'hui, Aura Mystique est dirigée par la fille de Maître Élise, Sophie Dubois, qui a hérité non seulement du don de sa mère mais aussi de sa passion pour aider les autres. Notre équipe est composée de voyants et voyantes expérimentés, chacun spécialisé dans différentes méthodes divinatoires, ce qui nous permet d'offrir une gamme complète de services adaptés aux besoins de chaque client.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Années d'expérience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Clients satisfaits</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Voyants experts</div>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1998</div>
+                        <h4 class="timeline-title">Fondation d'Aura Mystique</h4>
+                        <p class="timeline-text">Maître Élise Dubois fonde Aura Mystique à Paris, offrant des consultations de tarot et d'astrologie à une clientèle locale passionnée par les arts divinatoires.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2005</div>
+                        <h4 class="timeline-title">Expansion nationale</h4>
+                        <p class="timeline-text">Ouverture de notre premier centre de consultation à Lyon, élargissant notre portée à travers la France et attirant une clientèle de plus en plus nombreuse.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2010</div>
+                        <h4 class="timeline-title">Consultations à distance</h4>
+                        <p class="timeline-text">Lancement de notre service de consultations par téléphone et webcam, permettant d'atteindre une clientèle internationale et d'offrir nos services à distance.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <h4 class="timeline-title">Plateforme numérique</h4>
+                        <p class="timeline-text">Développement de notre plateforme numérique moderne avec réservation en ligne, paiement sécurisé et espace client personnalisé pour un suivi optimal.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <h4 class="timeline-title">Nouvelle génération</h4>
+                        <p class="timeline-text">Sophie Dubois prend la direction d'Aura Mystique, apportant une nouvelle vision moderne tout en conservant l'authenticité et la qualité qui ont fait notre réputation.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <h4 class="timeline-title">Innovation continue</h4>
+                        <p class="timeline-text">Lancement de nouveaux services spécialisés, d'une application mobile et de forfaits personnalisés pour répondre aux besoins spécifiques de notre clientèle exigeante.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie Section - VERSION CORRIGÉE -->
+    <section class="section gallery" id="galerie">
+        <div class="gallery-container">
+            <div class="section-title-container">
+                <div class="section-subtitle">Notre Univers</div>
+                <h2 class="section-title">Galerie <span class="text-gradient">Mystique</span></h2>
+                <p class="section-description">Découvrez les différents outils et symboles que nous utilisons dans nos consultations pour vous apporter des réponses précises et éclairées.</p>
+            </div>
+            <div class="gallery-grid">
+                <!-- Image 1 -->
+                <div class="gallery-item fade-in">
+                    <img src="OIP (4).webp" alt="Cartes de Tarot" class="gallery-image image-hover">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Le Tarot de Marseille</h3>
+                        <p class="gallery-description">Les 78 arcanes qui révèlent votre destin et vous guident dans vos choix de vie.</p>
+                    </div>
+                </div>
+
+                <!-- Image 2 -->
+                <div class="gallery-item fade-in">
+                    <img src="OIP (3).webp" alt="Thème Astral" class="gallery-image image-hover">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Thème Astral</h3>
+                        <p class="gallery-description">Votre carte du ciel personnalisée révélant votre personnalité et votre chemin de vie.</p>
+                    </div>
+                </div>
+
+                <!-- Image 3 -->
+                <div class="gallery-item fade-in">
+                    <img src="2.jpg" alt="Communication Spirituelle" class="gallery-image image-hover">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Communication Spirituelle</h3>
+                        <p class="gallery-description">Établir un lien avec l'au-delà pour recevoir des messages de vos proches disparus.</p>
+                    </div>
+                </div>
+
+                <!-- Image 4 -->
+                <!-- <div class="gallery-item fade-in">
+                    <img src="" alt="Numérologie" class="gallery-image image-hover">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Numérologie</h3>
+                        <p class="gallery-description">Le pouvoir des nombres dans votre vie et leur influence sur votre destinée.</p>
+                    </div>
+                </div> -->
+
+                <!-- Image 5 -->
+                <!-- <div class="gallery-item fade-in">
+                    <img src="https://placehold.co/400x300/a29bfe/ffffff?text=Runes+Nordiques" alt="Runes Nordiques" class="gallery-image image-hover">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Runes Nordiques</h3>
+                        <p class="gallery-description">La sagesse ancestrale des Vikings pour vous guider dans vos décisions importantes.</p>
+                    </div>
+                </div> -->
+
+                <!-- Image 6 -->
+                <!-- <div class="gallery-item fade-in">
+                    <img src="https://placehold.co/400x300/0984e3/ffffff?text=Pendule+et+Radiesthésie" alt="Pendule et Radiesthésie" class="gallery-image image-hover">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Pendule et Radiesthésie</h3>
+                        <p class="gallery-description">Obtenez des réponses précises à vos questions grâce à cette méthode ancestrale.</p>
+                    </div>
+                </div> -->
+
+                <!-- Image 7 -->
+                <!-- <div class="gallery-item fade-in">
+                    <img src="https://placehold.co/400x300/00b894/ffffff?text=Boules+de+Cristal" alt="Boules de Cristal" class="gallery-image image-hover">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Boules de Cristal</h3>
+                        <p class="gallery-description">Visualisez votre avenir et recevez des messages symboliques de l'univers.</p>
+                    </div>
+                </div> -->
+
+                <!-- Image 8 -->
+                <!-- <div class="gallery-item fade-in">
+                    <img src="https://placehold.co/400x300/6c5ce7/ffffff?text=Cartes+Oracle" alt="Cartes Oracle" class="gallery-image image-hover">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Cartes Oracle</h3>
+                        <p class="gallery-description">Des messages divins et des conseils spirituels pour vous guider dans votre vie.</p>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Buttons -->
+    <div class="whatsapp-container">
+        <a href="https://wa.me/33757755223?text=Bonjour, je souhaite prendre rendez-vous pour une consultation." class="whatsapp-btn micro-interaction" aria-label="Prendre rendez-vous">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-tooltip">Prendre Rendez-vous</span>
+        </a>
+        <!-- <a href="https://wa.me/33757755223?text=Bonjour, j'ai une question sur les tarifs et les forfaits disponibles." class="whatsapp-btn micro-interaction" aria-label="Demander les tarifs">
+            <i class="fas fa-euro-sign"></i>
+            <span class="whatsapp-tooltip">Tarifs & Forfaits</span>
+        </a>
+        <a href="https://wa.me/33757755223?text=Bonjour, je souhaite effectuer un paiement pour ma consultation." class="whatsapp-btn micro-interaction" aria-label="Effectuer un paiement">
+            <i class="fas fa-credit-card"></i>
+            <span class="whatsapp-tooltip">Paiement Sécurisé</span>
+        </a>
+        <a href="https://wa.me/33757755223?text=Bonjour, j'ai besoin d'une consultation urgente." class="whatsapp-btn micro-interaction" aria-label="Urgence">
+            <i class="fas fa-bolt"></i>
+            <span class="whatsapp-tooltip">Urgence 24/7</span>
+        </a> -->
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Aura Mystique</h3>
+                <p>Des consultations spirituelles authentiques pour éclairer votre chemin de vie. Guidance, tarot, astrologie et bien plus encore pour vous révéler ce que l'avenir vous réserve.</p>
+                <div class="footer-social">
+                    <!-- <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a> -->
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Liens Rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="#accueil"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Nos Services</a></li>
+                    <li><a href="#tarifs"><i class="fas fa-chevron-right"></i> Tarifs</a></li>
+                    <li><a href="#apropos"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+                    <li><a href="#galerie"><i class="fas fa-chevron-right"></i> Galerie</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Nos Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Consultation de Tarot</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Consultation d'Astrologie</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Consultation de Médiumnité</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Consultation de Numérologie</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Consultation de Runes</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Consultation avec Pendule</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="footer-contact-text">+33757755223</div>
+                </div>
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="footer-contact-text">auramystique3@gmail.com</div>
+                </div>
+                <!-- <div class="footer-contact-item">
+                    <div class="footer-contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div> -->
+                    <!-- <div class="footer-contact-text">123 Rue de la Spiritualité, 75000 Paris, France</div> -->
+                <!-- </div> -->
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="footer-contact-text">Lun-Sam: 9h-21h | Dim: 10h-18h</div>
+                </div>
+                <a href="https://wa.me/33757755223?text=Bonjour, je souhaite contacter Aura Mystique." class="btn btn-primary" style="margin-top: 1.5rem; width: 100%; justify-content: center;">
+                    <i class="fab fa-whatsapp"></i> Contact WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2023 Aura Mystique. Tous droits réservés.
+            <div class="copyright-links">
+                <a href="#">Mentions Légales</a>
+                <a href="#">Politique de Confidentialité</a>
+                <a href="#">Conditions Générales</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Attente du chargement complet de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Masquer le loader après le chargement
+            const loader = document.getElementById('loader');
+            window.addEventListener('load', function() {
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                        // Déclencher les animations après le chargement
+                        triggerAnimations();
+                    }, 500);
+                }, 1000);
+            });
+
+            // Ajouter la classe scrolled au header lors du scroll
+            const header = document.getElementById('header');
+            let lastScrollTop = 0;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+                
+                if (scrollTop > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+
+            // Gestion du menu mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const navMenu = document.getElementById('nav-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (navMenu.classList.contains('show')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Fermer le menu mobile lorsqu'on clique sur un lien
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('show');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            // Animation des éléments au scroll - VERSION CORRIGÉE
+            function triggerAnimations() {
+                const fadeElements = document.querySelectorAll('.fade-in');
+                
+                function checkScroll() {
+                    const windowHeight = window.innerHeight;
+                    
+                    fadeElements.forEach((element, index) => {
+                        const elementTop = element.getBoundingClientRect().top;
+                        if (elementTop < windowHeight - 100) {
+                            // Ajouter un délai progressif pour chaque élément
+                            setTimeout(() => {
+                                element.classList.add('active');
+                            }, index * 100);
+                        }
+                    });
+                }
+                
+                // Vérifier au chargement initial
+                checkScroll();
+                
+                // Vérifier lors du scroll
+                window.addEventListener('scroll', checkScroll);
+            }
+
+            // Création des particules d'animation
+            function createParticles() {
+                const particlesContainer = document.getElementById('particles');
+                const particleCount = 50;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    createParticle();
+                }
+                
+                function createParticle() {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Taille aléatoire
+                    const size = Math.random() * 15 + 5;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    // Position aléatoire
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+                    
+                    // Couleur aléatoire
+                    const colors = ['rgba(108, 92, 231, 0.6)', 'rgba(253, 203, 110, 0.6)', 'rgba(225, 112, 85, 0.6)', 'rgba(9, 132, 227, 0.6)'];
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.background = randomColor;
+                    
+                    // Animation aléatoire
+                    const duration = Math.random() * 10 + 5;
+                    particle.style.animationDuration = `${duration}s`;
+                    particle.style.animationDelay = `${Math.random() * 5}s`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            // Créer les particules
+            createParticles();
+
+            // Animation des cartes au hover - VERSION CORRIGÉE
+            const cards = document.querySelectorAll('.service-card, .pricing-card, .gallery-item, .stat-item');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+                });
+            });
+
+            // Animation des boutons WhatsApp
+            const whatsappButtons = document.querySelectorAll('.whatsapp-btn');
+            
+            whatsappButtons.forEach((btn, index) => {
+                btn.style.animationName = 'pulse';
+                btn.style.animationDuration = '2s';
+                btn.style.animationIterationCount = 'infinite';
+                btn.style.animationDelay = `${index * 0.2}s`;
+                
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.1)';
+                    this.style.boxShadow = '0 15px 40px rgba(37, 211, 102, 0.6)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                    this.style.boxShadow = '0 10px 30px rgba(37, 211, 102, 0.4)';
+                });
+            });
+
+            // Animation de navigation smooth
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Effet de parallax pour le hero
+            const hero = document.querySelector('.hero');
+            window.addEventListener('mousemove', function(e) {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                hero.style.backgroundPosition = `${mouseX * 100}% ${mouseY * 100}%`;
+            });
+
+            // Animation des prix
+            const prices = document.querySelectorAll('.service-price, .pricing-price');
+            prices.forEach(price => {
+                price.style.animationName = 'pulse';
+                price.style.animationDuration = '2s';
+                price.style.animationIterationCount = 'infinite';
+            });
+
+            // Animation des badges
+            const badges = document.querySelectorAll('.service-badge');
+            badges.forEach(badge => {
+                badge.style.animationName = 'float';
+                badge.style.animationDuration = '3s';
+                badge.style.animationIterationCount = 'infinite';
+            });
+
+            // Observer les sections pour les animations - VERSION CORRIGÉE
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observer tous les éléments animés
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+
+            // Animation de compteur pour les statistiques
+            function animateCounter(element, target, duration) {
+                const start = 0;
+                const increment = target / (duration / 16);
+                let current = start;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        clearInterval(timer);
+                        element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+                    } else {
+                        element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '');
+                    }
+                }, 16);
+            }
+            
+            // Observer les statistiques pour déclencher l'animation de compteur
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNumber = entry.target.querySelector('.stat-number');
+                        const target = parseInt(statNumber.textContent);
+                        animateCounter(statNumber, target, 2000);
+                        statObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.5
+            });
+            
+            // Observer les éléments de statistiques
+            document.querySelectorAll('.stat-item').forEach(item => {
+                statObserver.observe(item);
+            });
+
+            // Message de bienvenue dans la console
+            console.log('%cBienvenue sur Aura Mystique !', 'color: #6c5ce7; font-size: 18px; font-weight: bold; text-shadow: 0 0 5px rgba(108, 92, 231, 0.5);');
+            console.log('%cNotre équipe de voyants expérimentés est à votre service pour vous guider dans votre chemin de vie.', 'color: #2d3436; font-size: 14px;');
+            console.log('%c✨ Offre spéciale : 20% de réduction sur votre première consultation avec le code AURA20 ✨', 'color: #fdcb6e; font-size: 14px; font-weight: bold; text-shadow: 0 0 5px rgba(253, 203, 110, 0.5);');
+            console.log('%cToutes les animations et effets spéciaux sont chargés avec succès !', 'color: #00b894; font-size: 14px; font-weight: bold;');
+
+            // Correction spécifique pour la galerie et les tarifs
+            function fixGridLayouts() {
+                // S'assurer que la grille de tarifs est bien alignée
+                const pricingGrid = document.querySelector('.pricing-grid');
+                if (pricingGrid) {
+                    pricingGrid.style.display = 'grid';
+                    pricingGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(350px, 1fr))';
+                    pricingGrid.style.gap = '3rem';
+                    pricingGrid.style.justifyItems = 'center';
+                }
+                
+                // S'assurer que la grille de galerie est bien alignée
+                const galleryGrid = document.querySelector('.gallery-grid');
+                if (galleryGrid) {
+                    galleryGrid.style.display = 'grid';
+                    galleryGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
+                    galleryGrid.style.gap = '1.5rem';
+                }
+                
+                // S'assurer que les cartes de tarifs ont une largeur maximale cohérente
+                const pricingCards = document.querySelectorAll('.pricing-card');
+                pricingCards.forEach(card => {
+                    card.style.width = '100%';
+                    card.style.maxWidth = '400px';
+                });
+                
+                // S'assurer que les cartes featured se démarquent correctement
+                const featuredCards = document.querySelectorAll('.pricing-card.featured');
+                featuredCards.forEach(card => {
+                    card.style.maxWidth = '420px';
+                });
+            }
+            
+            // Appliquer les corrections
+            fixGridLayouts();
+            
+            // Appliquer les corrections après un court délai pour s'assurer que le DOM est prêt
+            setTimeout(fixGridLayouts, 100);
+            setTimeout(fixGridLayouts, 500);
+            setTimeout(fixGridLayouts, 1000);
+        });
+
+        // Ajouter des animations supplémentaires pour améliorer l'expérience utilisateur
+        window.addEventListener('load', function() {
+            // Créer des effets de lumière douce
+            function createLightEffects() {
+                const sections = document.querySelectorAll('.section');
+                
+                sections.forEach(section => {
+                    const light = document.createElement('div');
+                    light.style.position = 'absolute';
+                    light.style.width = '300px';
+                    light.style.height = '300px';
+                    light.style.borderRadius = '50%';
+                    light.style.background = 'radial-gradient(circle, rgba(108, 92, 231, 0.1), transparent 70%)';
+                    light.style.pointerEvents = 'none';
+                    light.style.zIndex = '-1';
+                    light.style.top = '50%';
+                    light.style.left = '50%';
+                    light.style.transform = 'translate(-50%, -50%)';
+                    light.style.animation = 'pulse 4s ease-in-out infinite';
+                    
+                    section.style.position = 'relative';
+                    section.appendChild(light);
+                });
+            }
+            
+            // Créer les effets de lumière
+            createLightEffects();
+
+            // Animation de changement de couleur du header au scroll
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                const scrollPosition = window.scrollY;
+                
+                // Changer l'opacité du header en fonction de la position de défilement
+                const opacity = Math.min(scrollPosition / 500, 0.95);
+                header.style.background = `rgba(255, 255, 255, ${0.95 + opacity * 0.05})`;
+            });
+
+            // Message final pour indiquer que toutes les animations sont chargées
+            console.log('%cToutes les animations et effets spéciaux sont chargés avec succès !', 'color: #00b894; font-size: 16px; font-weight: bold; text-shadow: 0 0 5px rgba(0, 184, 148, 0.5);');
+            console.log('%cAura Mystique vous souhaite une excellente expérience spirituelle ! ✨', 'color: #6c5ce7; font-size: 14px; text-shadow: 0 0 5px rgba(108, 92, 231, 0.3);');
+        });
+    </script>
+</body>
+</html>
